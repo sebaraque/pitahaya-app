@@ -532,7 +532,7 @@ function buildPanel(lote){
     else if(dd>0){dc='dot-fut';bt='En '+dd+'d';bc='';}
     else{dc='dot-fut';bt='Sin registrar';bc='br2';}
     var checkBtn='';
-    var waBtn='<div class="app-check"><button style="background:#25D366;color:#fff;padding:4px 8px;border-radius:16px;font-size:10px;font-weight:600;border:none;cursor:pointer" onclick="enviarWhatsApp(\''+ap.id+'\',\''+lote.nombre+'\')">📲 Mensaje</button></div>';
+    var waBtn='<div class="app-check"><button style="background:#25D366;color:#fff;padding:7px 14px;border-radius:18px;font-size:13px;font-weight:600;border:none;cursor:pointer" onclick="enviarWhatsApp(\''+ap.id+'\',\''+lote.nombre+'\')">📲 Mensaje</button></div>';
     if(!hecho){
       var urg=dd<=0?'ck-urgent':'ck-pending';
       checkBtn='<div class="app-check"><button class="'+urg+'" onclick="marcarApp(\''+ap.id+'\',\''+lote.nombre+'\',\''+ult.fecha+'\')">Marcar hecho</button></div>';
