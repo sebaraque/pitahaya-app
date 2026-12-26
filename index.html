@@ -320,31 +320,40 @@ const LOTES=[
 const PROGRAMA=[
   {id:'APP1',offsetBase:'enc',offset:-5,nombre:'APP 1 — Edafico',modo:'Suelo',
    productos:'Alpha 15kg + Sulfato Mg 7kg + Sulfato Zn 7kg + Humicote 7kg (mezcla 36kg)',
-   nota:'1 vaso colmadito/poste al pie, hueco 15cm. Regar bien'},
+   nota:'1 vaso colmadito/poste al pie, hueco 15cm. Regar bien',
+   msg200:'🌱 *APP 1 — EDAFICO*\n📦 Mezcla seca 36kg:\n- Alpha 15kg\n- Sulfato de Magnesio 7kg\n- Sulfato de Zinc 7kg\n- Humicote 7kg\n\n📋 *Aplicacion:* 1 vaso colmadito por poste, en hueco de 15cm al pie. Regar bien despues de aplicar.'},
   {id:'APP2',offsetBase:'enc',offset:10,nombre:'APP 2 — Foliar Induccion',modo:'Foliar 6AM/6PM',
    productos:'pH Green 50cc + Seaweed Powder 75g + Florstim Gold 500cc',
-   nota:'Medio tanque (100L) para 300 postes'},
+   nota:'Medio tanque (100L) para 300 postes',
+   msg200:'🌿 *APP 2 — FOLIAR INDUCCION*\n🪣 Para 1 tanque de 200L:\n- pH Green 100cc\n- Seaweed Powder 150g\n- Florstim Gold 1000cc\n\n📋 *Aplicacion:* Foliar a las 6AM o 6PM. Medio tanque (100L) alcanza para 300 postes.'},
   {id:'APP3',offsetBase:'apg',offset:0,nombre:'APP 3 — Foliar al Apagar',modo:'Foliar 6AM/6PM',
    productos:'pH Green 50cc + Seaweed Powder 75g + Florstim Gold 500cc',
-   nota:'Medio tanque (100L). Aplicar al apagar la luz'},
+   nota:'Medio tanque (100L). Aplicar al apagar la luz',
+   msg200:'🌿 *APP 3 — FOLIAR AL APAGAR*\n🪣 Para 1 tanque de 200L:\n- pH Green 100cc\n- Seaweed Powder 150g\n- Florstim Gold 1000cc\n\n📋 *Aplicacion:* Foliar 6AM o 6PM. Aplicar el mismo dia que se apaga la luz. Medio tanque (100L) para 300 postes.'},
   {id:'APP4',offsetBase:'apg',offset:18,nombre:'APP 4 — Foliar al Cartucho',modo:'Foliar 6-8AM',
    productos:'pH Green 50cc + Poker-B 100cc + Florstim Gold 500cc + Seaweed 90g',
-   nota:'Medio tanque (100L). Dirigir chorro al CARTUCHO'},
+   nota:'Medio tanque (100L). Dirigir chorro al CARTUCHO',
+   msg200:'🌿 *APP 4 — FOLIAR AL CARTUCHO*\n🪣 Para 1 tanque de 200L:\n- pH Green 100cc\n- Poker-B 200cc\n- Florstim Gold 1000cc\n- Seaweed Powder 180g\n\n📋 *Aplicacion:* Foliar 6-8AM. Dirigir el chorro al CARTUCHO. Medio tanque (100L) para 300 postes.'},
   {id:'APP5',offsetBase:'apg',offset:19,nombre:'APP 5 — Drench 1',modo:'Drench 2L/poste',
    productos:'Soli Plex 5kg + Soli K 5kg + Humater 500ml por tanque x 3 (600L)',
-   nota:'2L al pie de cada poste'},
+   nota:'2L al pie de cada poste',
+   msg200:'💧 *APP 5 — DRENCH 1*\n🪣 Por cada tanque de 200L:\n- Soli Plex 5kg\n- Soli K 5kg\n- Humater 500ml\n\n📋 *Aplicacion:* Preparar 3 tanques (600L total). Aplicar 2L al pie de cada poste.'},
   {id:'APP6',offsetBase:'apg',offset:25,nombre:'APP 6 — Caltrac Foliar',modo:'Foliar 6-8AM',
    productos:'SOLO Caltrac 150cc',
-   nota:'NO mezclar con nada. Dirigir al fruto joven'},
+   nota:'NO mezclar con nada. Dirigir al fruto joven',
+   msg200:'⚠️ *APP 6 — CALTRAC FOLIAR*\n🪣 Para 1 tanque de 200L:\n- Caltrac 300cc\n\n🚫 *NO MEZCLAR CON NADA MAS*\n📋 *Aplicacion:* Foliar 6-8AM. Dirigir al fruto joven. SOLO Caltrac, nada mas en el tanque.'},
   {id:'APP7',offsetBase:'apg',offset:27,nombre:'APP 7 — Drench 2',modo:'Drench 2L/poste',
    productos:'Soli Plex 5kg + Soli K 5kg + Humater 500ml por tanque x 3 (igual APP 5)',
-   nota:'2L al pie de cada poste'},
+   nota:'2L al pie de cada poste',
+   msg200:'💧 *APP 7 — DRENCH 2*\n🪣 Por cada tanque de 200L:\n- Soli Plex 5kg\n- Soli K 5kg\n- Humater 500ml\n\n📋 *Aplicacion:* Preparar 3 tanques (600L total). Aplicar 2L al pie de cada poste. (Igual que APP 5)'},
   {id:'APP8',offsetBase:'apg',offset:35,nombre:'APP 8 — Foliar Engrose',modo:'Foliar 6-8PM',
    productos:'pH Green 50cc + Poker-B 100cc + Seaweed 90g + Plex Engrose 200cc',
-   nota:'Medio tanque (100L)'},
+   nota:'Medio tanque (100L)',
+   msg200:'🌿 *APP 8 — FOLIAR ENGROSE*\n🪣 Para 1 tanque de 200L:\n- pH Green 100cc\n- Poker-B 200cc\n- Seaweed Powder 180g\n- Plex Engrose 400cc\n\n📋 *Aplicacion:* Foliar 6-8PM. Medio tanque (100L) para 300 postes.'},
   {id:'APP9',offsetBase:'apg',offset:37,nombre:'APP 9 — Drench 3 (ultimo)',modo:'Drench 2L/poste',
    productos:'Soli Plex 5kg + Soli K 5kg + Humater 500ml por tanque x 3 (igual APP 5)',
-   nota:'Ultimo drench. Despues solo agua hasta cosecha'},
+   nota:'Ultimo drench. Despues solo agua hasta cosecha',
+   msg200:'💧 *APP 9 — DRENCH 3 (ULTIMO)*\n🪣 Por cada tanque de 200L:\n- Soli Plex 5kg\n- Soli K 5kg\n- Humater 500ml\n\n📋 *Aplicacion:* Preparar 3 tanques (600L total). Aplicar 2L al pie de cada poste.\n\n⚠️ Este es el ULTIMO drench. Despues de esto solo agua hasta cosecha.'},
 ];
 
 const HITOS=[
@@ -523,6 +532,7 @@ function buildPanel(lote){
     else if(dd>0){dc='dot-fut';bt='En '+dd+'d';bc='';}
     else{dc='dot-fut';bt='Sin registrar';bc='br2';}
     var checkBtn='';
+    var waBtn='<div class="app-check"><button style="background:#25D366;color:#fff;padding:4px 8px;border-radius:16px;font-size:10px;font-weight:600;border:none;cursor:pointer" onclick="enviarWhatsApp(\''+ap.id+'\',\''+lote.nombre+'\')">📲 Mensaje</button></div>';
     if(!hecho){
       var urg=dd<=0?'ck-urgent':'ck-pending';
       checkBtn='<div class="app-check"><button class="'+urg+'" onclick="marcarApp(\''+ap.id+'\',\''+lote.nombre+'\',\''+ult.fecha+'\')">Marcar hecho</button></div>';
@@ -530,7 +540,7 @@ function buildPanel(lote){
       checkBtn='<div class="app-check"><button class="ck-done" onclick="desmarcarApp(\''+marcado.id+'\')">Hecho ✓</button></div>';
     }
     var pendApg=(!apagF&&ap.offsetBase==='apg')?' <span style="color:var(--y);font-size:10px">(segun apagado)</span>':'';
-    return'<div class="app-row"><div class="app-dot '+dc+'"></div><div class="app-info"><div class="app-nombre">'+ap.nombre+' <span style="color:var(--b);font-size:11px;font-weight:700">(Dia '+diaNum+')</span>'+pendApg+'</div><div class="app-fecha">'+ap.modo+' | '+appDate.toLocaleDateString('es-EC',{day:'2-digit',month:'short'})+'</div><div class="app-prod">'+ap.productos+'</div>'+(ap.nota?'<div style="font-size:10px;color:var(--lt);font-style:italic">'+ap.nota+'</div>':'')+'</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+(bt?'<span class="app-badge badge '+bc+'">'+bt+'</span>':'')+checkBtn+'</div></div>';
+    return'<div class="app-row"><div class="app-dot '+dc+'"></div><div class="app-info"><div class="app-nombre">'+ap.nombre+' <span style="color:var(--b);font-size:11px;font-weight:700">(Dia '+diaNum+')</span>'+pendApg+'</div><div class="app-fecha">'+ap.modo+' | '+appDate.toLocaleDateString('es-EC',{day:'2-digit',month:'short'})+'</div><div class="app-prod">'+ap.productos+'</div>'+(ap.nota?'<div style="font-size:10px;color:var(--lt);font-style:italic">'+ap.nota+'</div>':'')+'</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+(bt?'<span class="app-badge badge '+bc+'">'+bt+'</span>':'')+checkBtn+waBtn+'</div></div>';
   }).join('');
 
   // ===== FLORES INLINE =====
@@ -1049,6 +1059,16 @@ window.apagarLuz=async function(loteNombre){
     await addDoc(collection(db,'registros'),{tipo:'labor',tipoLabor:'Apagado de luces',lote:loteNombre,fecha:fecha,timestamp:serverTimestamp(),detalle:'Apagado de luces'});
     await cargar();renderLotes();showToast('🌙 Luces apagadas — fechas recalculadas');
   }catch(e){showToast('Error: '+e.message,true);}
+};
+
+/* ========== WHATSAPP MENSAJE ========== */
+window.enviarWhatsApp=function(appId,loteNombre){
+  var ap=PROGRAMA.find(function(a){return a.id===appId;});
+  if(!ap||!ap.msg200)return;
+  var hoy=new Date().toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'});
+  var msg='🌵 *PITAHAYA PRO — Finca Maria Cristina*\n📅 '+hoy+'\n📍 '+loteNombre+'\n\n'+ap.msg200;
+  var url='https://wa.me/593986383985?text='+encodeURIComponent(msg);
+  window.open(url,'_blank');
 };
 
 </script>
