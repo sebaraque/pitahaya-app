@@ -531,6 +531,12 @@ function buildPanel(lote){
     else if(dd>2&&dd<=7){dc='dot-prox';bt='Esta semana';bc='by';}
     else if(dd>0){dc='dot-fut';bt='En '+dd+'d';bc='';}
     else{dc='dot-fut';bt='Sin registrar';bc='br2';}
+    // SEMAFORO
+    var semaforo;
+    if(hecho){semaforo='<span style="font-size:18px" title="Aplicado">🟢</span>';}
+    else if(dd<0){semaforo='<span style="font-size:18px" title="Atrasado '+Math.abs(dd)+' dias">🔴</span>';}
+    else if(dd<=2){semaforo='<span style="font-size:18px" title="Faltan '+dd+' dias">🟡</span>';}
+    else{semaforo='<span style="font-size:18px" title="A tiempo">🟢</span>';}
     var checkBtn='';
     var waBtn='<div class="app-check"><button style="background:#25D366;color:#fff;padding:7px 14px;border-radius:18px;font-size:13px;font-weight:600;border:none;cursor:pointer" onclick="enviarWhatsApp(\''+ap.id+'\',\''+lote.nombre+'\')">📲 Mensaje</button></div>';
     if(!hecho){
@@ -540,7 +546,7 @@ function buildPanel(lote){
       checkBtn='<div class="app-check"><button class="ck-done" onclick="desmarcarApp(\''+marcado.id+'\')">Hecho ✓</button></div>';
     }
     var pendApg=(!apagF&&ap.offsetBase==='apg')?' <span style="color:var(--y);font-size:10px">(segun apagado)</span>':'';
-    return'<div class="app-row"><div class="app-dot '+dc+'"></div><div class="app-info"><div class="app-nombre">'+ap.nombre+' <span style="color:var(--b);font-size:11px;font-weight:700">(Dia '+diaNum+')</span>'+pendApg+'</div><div class="app-fecha">'+ap.modo+' | '+appDate.toLocaleDateString('es-EC',{day:'2-digit',month:'short'})+'</div><div class="app-prod">'+ap.productos+'</div>'+(ap.nota?'<div style="font-size:10px;color:var(--lt);font-style:italic">'+ap.nota+'</div>':'')+'</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+(bt?'<span class="app-badge badge '+bc+'">'+bt+'</span>':'')+checkBtn+waBtn+'</div></div>';
+    return'<div class="app-row"><div class="app-dot '+dc+'"></div><div class="app-info"><div class="app-nombre">'+semaforo+' '+ap.nombre+' <span style="color:var(--b);font-size:11px;font-weight:700">(Dia '+diaNum+')</span>'+pendApg+'</div><div class="app-fecha">'+ap.modo+' | '+appDate.toLocaleDateString('es-EC',{day:'2-digit',month:'short'})+'</div><div class="app-prod">'+ap.productos+'</div>'+(ap.nota?'<div style="font-size:10px;color:var(--lt);font-style:italic">'+ap.nota+'</div>':'')+'</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+(bt?'<span class="app-badge badge '+bc+'">'+bt+'</span>':'')+checkBtn+waBtn+'</div></div>';
   }).join('');
 
   // ===== FLORES INLINE =====
