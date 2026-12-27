@@ -245,7 +245,7 @@ nav button svg{width:20px;height:20px;stroke-width:1.8}
     <div class="fl-tentativa" id="fl-tentativa">
       <div style="font-size:12px;font-weight:600;color:var(--g)">📅 Cosecha estimada</div>
       <div id="fl-tent-fecha" style="font-family:'DM Mono',monospace;font-size:14px;font-weight:600;margin-top:4px"></div>
-      <div style="font-size:11px;color:var(--mid);margin-top:2px">Cosecha = 28 dias - vejez</div>
+      <div style="font-size:11px;color:var(--mid);margin-top:2px">Cosecha = 27 dias - vejez</div>
     </div>
     <div class="field"><label>Foto</label><input type="file" id="fl-foto" accept="image/*" capture="environment" style="display:none" onchange="previewFoto(this,'fl-fp')"><button class="foto-btn" onclick="document.getElementById('fl-foto').click()">📷 Foto</button><img id="fl-fp" class="foto-preview"></div>
     <div class="field"><label>Observaciones</label><textarea id="fl-obs"></textarea></div>
@@ -360,7 +360,7 @@ const HITOS=[
   {offsetBase:'apg',offset:12,nombre:'🌱 Botones visibles'},
   {offsetBase:'apg',offset:14,nombre:'✂️ Raleo (max 2 botones/cladodio)'},
   {offsetBase:'apg',offset:24,nombre:'🌸 Floracion estimada'},
-  {offsetBase:'apg',offset:51,nombre:'🍎 Cosecha estimada (28d post-flor)'},
+  {offsetBase:'apg',offset:51,nombre:'🍎 Cosecha estimada (27d post-flor)'},
 ];
 
 const PRODUCTS={
@@ -723,7 +723,7 @@ window.calcTentativa=function(){
   var v=parseInt(document.getElementById('fl-vejez').value)||3;
   var div=document.getElementById('fl-tentativa');
   if(!f||!n){div.style.display='none';return;}
-  var dias=28-v;
+  var dias=27-v;
   var d1=new Date(f+'T12:00:00');d1.setDate(d1.getDate()+dias);
   document.getElementById('fl-tent-fecha').textContent=d1.toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'})+' (en '+dias+' dias)';
   div.style.display='block';
@@ -737,7 +737,7 @@ window.calcFloresInline=function(loteId){
   if(!n||!v||!out)return;
   var nv=parseInt(n.value);var vv=parseInt(v.value)||3;
   if(!nv){out.textContent='—';return;}
-  var dias=28-vv;
+  var dias=27-vv;
   var d=new Date();d.setDate(d.getDate()+dias);
   out.textContent=d.toLocaleDateString('es-EC',{day:'2-digit',month:'short'})+' ('+dias+'d)';
 };
@@ -747,7 +747,7 @@ window.guardarFloresInline=async function(loteId,loteNombre){
   var v=parseInt(document.getElementById('fi-vej-'+loteId).value)||3;
   if(!n){showToast('⚠️ Ingresa numero de flores',true);return;}
   var hoy2=new Date().toISOString().split('T')[0];
-  var dias=28-v;
+  var dias=27-v;
   var cosecha=new Date();cosecha.setDate(cosecha.getDate()+dias);
   var cosechaStr=cosecha.toISOString().split('T')[0];
   try{
@@ -863,7 +863,7 @@ window.guardar=async function(tipo){
     reg.vejez=parseInt(document.getElementById('fl-vejez').value)||3;
     reg.obs=document.getElementById('fl-obs').value;
     var fd=new Date(reg.fecha+'T12:00:00');
-    var diasH=28-reg.vejez;
+    var diasH=27-reg.vejez;
     var cosecha=new Date(fd);cosecha.setDate(cosecha.getDate()+diasH);
     reg.cosechaEstimada=cosecha.toISOString().split('T')[0];
     reg.cosechaTentativa1=reg.cosechaEstimada;
@@ -946,7 +946,7 @@ window.guardarEdit=async function(id,tipo){
   var u={fecha:document.getElementById('e-fecha')?.value,obs:document.getElementById('e-obs')?.value};
   if(tipo==='cosecha'){u.kg=parseFloat(document.getElementById('e-kg')?.value)||0;u.precio=parseFloat(document.getElementById('e-precio')?.value)||0;u.calidad=document.getElementById('e-cal')?.value;u.destino=document.getElementById('e-dest')?.value;u.detalle=u.kg+' kg'+(u.precio?' · $'+(u.kg*u.precio).toFixed(2):'');}
   else if(tipo==='foliar'||tipo==='drench'){u.producto=document.getElementById('e-prod')?.value;u.productos=u.producto;u.detalle=(u.producto||'').substring(0,40);}
-  else if(tipo==='flores'){u.numFlores=parseInt(document.getElementById('e-flores')?.value)||0;u.vejez=parseInt(document.getElementById('e-vejez')?.value)||3;var fd2=new Date(u.fecha+'T12:00:00');var diasH2=28-u.vejez;var cos2=new Date(fd2);cos2.setDate(cos2.getDate()+diasH2);u.cosechaEstimada=cos2.toISOString().split('T')[0];u.cosechaTentativa1=u.cosechaEstimada;u.cosechaTentativa2=u.cosechaEstimada;u.detalle=u.numFlores+' flores, vejez '+u.vejez+'d';}
+  else if(tipo==='flores'){u.numFlores=parseInt(document.getElementById('e-flores')?.value)||0;u.vejez=parseInt(document.getElementById('e-vejez')?.value)||3;var fd2=new Date(u.fecha+'T12:00:00');var diasH2=27-u.vejez;var cos2=new Date(fd2);cos2.setDate(cos2.getDate()+diasH2);u.cosechaEstimada=cos2.toISOString().split('T')[0];u.cosechaTentativa1=u.cosechaEstimada;u.cosechaTentativa2=u.cosechaEstimada;u.detalle=u.numFlores+' flores, vejez '+u.vejez+'d';}
   try{await updateDoc(doc(db,'registros',id),u);document.querySelector('.modal-overlay')?.remove();await cargar();renderHist();renderLotes();showToast('✅ Actualizado');}
   catch(e){showToast('❌ Error',true);}
 };
