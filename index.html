@@ -564,7 +564,7 @@ function buildPanel(lote){
       else if(df2!==null&&df2<=5){est2=df2+'d para cosechar';col2='#c49a0a';}
       else if(df2!==null){est2=df2+'d para cosechar';col2='#999';}
       else{est2='—';col2='#999';}
-      flHtml+='<div class="flor-card"><div class="flor-head"><div><div class="flor-titulo">Ola '+(idx+1)+' — '+fmt(fl.fecha)+'</div><div class="flor-flores">'+(fl.numFlores||0)+' flores'+(vej!=='?'?' (vejez: '+vej+'d)':'')+'</div></div><div style="text-align:right"><div class="flor-estado" style="color:'+col2+'">'+est2+'</div><div class="flor-fecha">Cosecha: '+(cosF?fmt(cosF):'—')+'</div></div></div></div>';
+      flHtml+='<div class="flor-card"><div class="flor-head"><div><div class="flor-titulo">Ola '+(idx+1)+' — '+fmt(fl.fecha)+'</div><div class="flor-flores">'+(fl.numFlores||0)+' flores'+(vej!=='?'?' (vejez: '+vej+'d)':'')+'</div></div><div style="text-align:right"><div class="flor-estado" style="color:'+col2+'">'+est2+'</div><div class="flor-fecha">Cosecha: '+(cosF?fmt(cosF):'—')+'</div><div style="margin-top:4px"><button class="del-btn" style="color:var(--b)" onclick="editarReg(\''+fl.id+'\',\'flores\')">✏️</button><button class="del-btn" onclick="eliminar(\''+fl.id+'\')">🗑</button></div></div></div></div>';
     });
   }else{
     flHtml+='<div style="font-size:12px;color:var(--lt);padding:4px 0">Sin flores registradas aun.</div>';
@@ -924,7 +924,7 @@ function renderHist(){
 /* ========== ELIMINAR ========== */
 window.eliminar=async function(id){
   if(!confirm('¿Eliminar?'))return;
-  try{await deleteDoc(doc(db,'registros',id));await cargar();renderHist();renderLotes();renderCos();showToast('🗑 Eliminado');}
+  try{await deleteDoc(doc(db,'registros',id));await cargar();renderHist();renderLotes();renderCos();renderFlor();showToast('🗑 Eliminado');}
   catch(e){showToast('❌ Error',true);}
 };
 
@@ -947,7 +947,7 @@ window.guardarEdit=async function(id,tipo){
   if(tipo==='cosecha'){u.kg=parseFloat(document.getElementById('e-kg')?.value)||0;u.precio=parseFloat(document.getElementById('e-precio')?.value)||0;u.calidad=document.getElementById('e-cal')?.value;u.destino=document.getElementById('e-dest')?.value;u.detalle=u.kg+' kg'+(u.precio?' · $'+(u.kg*u.precio).toFixed(2):'');}
   else if(tipo==='foliar'||tipo==='drench'){u.producto=document.getElementById('e-prod')?.value;u.productos=u.producto;u.detalle=(u.producto||'').substring(0,40);}
   else if(tipo==='flores'){u.numFlores=parseInt(document.getElementById('e-flores')?.value)||0;u.vejez=parseInt(document.getElementById('e-vejez')?.value)||3;var fd2=new Date(u.fecha+'T12:00:00');var diasH2=27-u.vejez;var cos2=new Date(fd2);cos2.setDate(cos2.getDate()+diasH2);u.cosechaEstimada=cos2.toISOString().split('T')[0];u.cosechaTentativa1=u.cosechaEstimada;u.cosechaTentativa2=u.cosechaEstimada;u.detalle=u.numFlores+' flores, vejez '+u.vejez+'d';}
-  try{await updateDoc(doc(db,'registros',id),u);document.querySelector('.modal-overlay')?.remove();await cargar();renderHist();renderLotes();showToast('✅ Actualizado');}
+  try{await updateDoc(doc(db,'registros',id),u);document.querySelector('.modal-overlay')?.remove();await cargar();renderHist();renderLotes();renderCos();renderFlor();showToast('✅ Actualizado');}
   catch(e){showToast('❌ Error',true);}
 };
 
@@ -998,6 +998,7 @@ function renderFlor(){
     html+='</div><div style="text-align:right">';
     if(cosechaEst)html+='<div style="font-size:12px">'+cosechaEst+'</div>';
     if(cosF)html+='<div class="flor-fecha">Cosecha: '+fmt(cosF)+'</div>';
+    html+='<div style="margin-top:4px"><button class="del-btn" style="color:var(--b)" onclick="editarReg(\''+fl.id+'\',\'flores\')">✏️</button><button class="del-btn" onclick="eliminar(\''+fl.id+'\')">🗑</button></div>';
     html+='</div></div></div>';
   }
   c.innerHTML=html;
